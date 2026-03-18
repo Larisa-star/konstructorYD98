@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Конструктор контекстной рекламы и ROI 2026 — Яндекс.Директ + сайт + нейросети</title>
+<meta name="description" content="Умный конструктор контекстной рекламы для сайта: семантика, УТП, заголовки, объявления, SEO‑контент под Яндекс и встроенный ROI‑калькулятор. Подходит для арбитража и владельцев ИИ‑курсов.">
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --primary: #1a73e8;
+  --primary-dark: #1557b0;
+  --primary-light: #e8f0fe;
+  --accent: #ff6d00;
+  --accent-light: #fff3e0;
+  --success: #0d904f;
+  --success-light: #e6f4ea;
+  --danger: #d93025;
+  --danger-light: #fce8e6;
+  --warning: #f9ab00;
+  --warning-light: #fef7e0;
+  --gray-50: #f8f9fa;
+  --gray-100: #f1f3f4;
+  --gray-200: #e8eaed;
+  --gray-300: #dadce0;
+  --gray-400: #bdc1c6;
+  --gray-500: #9aa0a6;
+  --gray-600: #80868b;
+  --gray-700: #5f6368;
+  --gray-800: #3c4043;
+  --gray-900: #202124;
+  --white: #ffffff;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.04);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-900);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ===== LOCK OVERLAY ===== */
+#lockOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 10000;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(6px);
+}
+
+#lockOverlay.active {
+  display: flex;
+}
+
+.lock-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 48px 40px;
+  max-width: 480px;
+  width: 90%;
+  text-align: center;
+  box-shadow: var(--shadow-xl);
+  animation: lockIn 0.4s ease-out;
+}
+
+@keyframes lockIn {
+  from { transform: scale(0.9) translateY(30px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.lock-card .lock-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+
+.lock-card h2 {
+  font-size: 1.4rem;
+  color: var(--gray-900);
+  margin-bottom: 12px;
+}
+
+.lock-card p {
+  font-size: 0.92rem;
+  color: var(--gray-700);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.lock-card .contact-info {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  font-size: 0.82rem;
+  color: var(--gray-700);
+  line-height: 1.8;
+}
+
+.lock-card .contact-info a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  background: linear-gradient(135deg, #1a237e 0%, #1565c0 50%, #0d47a1 100%);
+  color: var(--white);
+  padding: 40px 24px 36px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.site-header h1 {
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+  position: relative;
+}
+
+.site-header .subtitle {
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  opacity: 0.85;
+  font-weight: 400;
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-wrapper {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.progress-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.progress-bar-bg {
+  height: 6px;
+  background: var(--gray-200);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 3px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.progress-step {
+  font-size: 0.65rem;
+  color: var(--gray-500);
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.progress-step:hover {
+  background: var(--gray-100);
+  color: var(--gray-700);
+}
+
+.progress-step.active {
+  color: var(--primary);
+  font-weight: 600;
+  background: var(--primary-light);
+}
+
+.progress-step.done {
+  color: var(--success);
+}
+
+/* ===== MAIN CONTAINER ===== */
+.main-container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+/* ===== STEP SECTIONS ===== */
+.step-section {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+
+.step-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  transition: var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-title .step-badge {
+  background: var(--primary);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.card-desc {
+  font-size: 0.88rem;
+  color: var(--gray-600);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* ===== FORM ELEMENTS ===== */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 6px;
+}
+
+.form-group .hint {
+  font-size: 0.78rem;
+  color: var(--gray-500);
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+input[type="text"],
+input[type="url"],
+input[type="number"],
+input[type="email"],
+textarea,
+select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--gray-900);
+  background: var(--white);
+  transition: var(--transition);
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26,115,232,0.15);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--white);
+}
+.btn-accent:hover {
+  background: #e65100;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+.btn-outline:hover {
+  background: var(--primary-light);
+}
+
+.btn-ghost {
+  background: var(--gray-100);
+  color: var(--gray-700);
+}
+.btn-ghost:hover {
+  background: var(--gray-200);
+}
+
+.btn-success {
+  background: var(--success);
+  color: var(--white);
+}
+.btn-success:hover {
+  background: #0a7340;
+}
+
+.btn-sm {
+  padding: 7px 14px;
+  font-size: 0.8rem;
+}
+
+.btn-lg {
+  padding: 14px 32px;
+  font-size: 1rem;
+}
+
+/* ===== NAV BUTTONS ===== */
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--gray-200);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ===== COLLAPSIBLE / ACCORDION ===== */
+.collapsible {
+  margin-bottom: 10px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.collapsible-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--gray-50);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  transition: var(--transition);
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--gray-100);
+}
+
+.collapsible-header .arrow {
+  transition: transform 0.3s;
+  font-size: 0.7rem;
+  color: var(--gray-500);
+}
+
+.collapsible.open .collapsible-header .arrow {
+  transform: rotate(180deg);
+}
+
+.collapsible-body {
+  display: none;
+  padding: 14px 16px;
+  font-size: 0.82rem;
+  color: var(--gray-700);
+  line-height: 1.7;
+  background: var(--white);
+}
+
+.collapsible.open .collapsible-body {
+  display: block;
+}
+
+/* ===== OUTPUT BOXES ===== */
+.output-box {
+  background: var(--gray-50);
+  border: 1px dashed var(--gray-300);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--gray-800);
+  min-height: 60px;
+  white-space: pre-wrap;
+}
+
+.output-box.generated {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+/* ===== METRICS RESULT ===== */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.metric-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.metric-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.metric-card .metric-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.metric-card .metric-label {
+  font-size: 0.75rem;
+  color: var(--gray-600);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.metric-card.positive .metric-value { color: var(--success); }
+.metric-card.negative .metric-value { color: var(--danger); }
+.metric-card.neutral .metric-value { color: var(--warning); }
+
+/* ===== INFO BOXES ===== */
+.info-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.info-box.blue {
+  background: var(--primary-light);
+  border-left: 4px solid var(--primary);
+  color: #174ea6;
+}
+
+.info-box.green {
+  background: var(--success-light);
+  border-left: 4px solid var(--success);
+  color: #0d652d;
+}
+
+.info-box.orange {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  color: #e65100;
+}
+
+.info-box.red {
+  background: var(--danger-light);
+  border-left: 4px solid var(--danger);
+  color: #a50e0e;
+}
+
+/* ===== CHECKLIST ===== */
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 0.85rem;
+  color: var(--gray-800);
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.checklist li:last-child {
+  border-bottom: none;
+}
+
+.checklist li input[type="checkbox"] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* ===== ROI RESULT TEXT ===== */
+.roi-result-text {
+  background: linear-gradient(135deg, var(--primary-light), #e3f2fd);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  margin-top: 20px;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--gray-900);
+}
+
+/* ===== FOOTER / LEGAL ===== */
+.legal-section {
+  margin-top: 40px;
+}
+
+.legal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.legal-cell {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.legal-cell label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.legal-cell textarea {
+  min-height: 100px;
+  font-size: 0.8rem;
+}
+
+/* ===== SITE FOOTER ===== */
+.site-footer {
+  background: var(--gray-900);
+  color: var(--gray-400);
+  text-align: center;
+  padding: 32px 24px;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  margin-top: 40px;
+}
+
+.site-footer a {
+  color: var(--gray-300);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--white);
+}
+
+.footer-author {
+  font-size: 0.72rem;
+  color: var(--gray-500);
+  margin-top: 8px;
+}
+
+/* ===== GENERATED TEXT ITEMS ===== */
+.gen-item {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  position: relative;
+}
+
+.gen-item .gen-num {
+  font-weight: 700;
+  color: var(--primary);
+  margin-right: 6px;
+}
+
+.gen-item textarea {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  min-height: 40px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .card { padding: 20px 16px; }
+  .site-header { padding: 28px 16px 24px; }
+  .progress-steps { gap: 0; }
+  .progress-step { font-size: 0.58rem; padding: 3px 4px; }
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  .legal-grid { grid-template-columns: 1fr; }
+  .nav-buttons { flex-direction: column; }
+  .nav-buttons .btn { width: 100%; }
+}
+
+/* ===== HELPER CLASSES ===== */
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-20 { margin-top: 20px; }
+.mt-24 { margin-top: 24px; }
+.mb-8 { margin-bottom: 8px; }
+.mb-12 { margin-bottom: 12px; }
+.mb-16 { margin-bottom: 16px; }
+.text-center { text-align: center; }
+.text-sm { font-size: 0.82rem; }
+.text-muted { color: var(--gray-500); }
+.fw-600 { font-weight: 600; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.hidden { display: none; }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 600px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== LOCK OVERLAY ========== -->
+<div id="lockOverlay">
+  <div class="lock-card">
+    <div class="lock-icon">&#128274;</div>
+    <h2>Пробный период завершён</h2>
+    <p>Бесплатный доступ к конструктору «Контекстная реклама сайта» действует 7 дней с момента первого запуска. Для продолжения работы, пожалуйста, свяжитесь с автором для оформления оплаты.</p>
+    <div class="contact-info">
+      <strong>Контакты автора:</strong><br>
+      E-mail: <a href="mailto:semiramida7@bk.ru">semiramida7@bk.ru</a><br>
+      Автор: LarisaM<br><br>
+      Укажите в письме тему: <em>«Оплата конструктора — контекстная реклама»</em><br>
+      и ваш e-mail для получения лицензионного ключа.
+    </div>
+  </div>
+</div>
+
+<!-- ========== HEADER ========== -->
+<header class="site-header">
+  <h1>Конструктор «Контекстная реклама сайта»</h1>
+  <div class="subtitle">Семантика → УТП → Объявления → Креативы → SEO → Аналитика → ROI‑калькулятор &nbsp;|&nbsp; Яндекс.Директ · РСЯ · 2026</div>
+</header>
+
+<!-- ========== PROGRESS ========== -->
+<div class="progress-wrapper">
+  <div class="progress-inner">
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-steps" id="progressSteps">
+      <span class="progress-step active" data-step="0">1. Документы</span>
+      <span class="progress-step" data-step="1">2. Семантика</span>
+      <span class="progress-step" data-step="2">3. УТП</span>
+      <span class="progress-step" data-step="3">4. Объявления</span>
+      <span class="progress-step" data-step="4">5. Быстрые ссылки</span>
+      <span class="progress-step" data-step="5">6. Креативы</span>
+      <span class="progress-step" data-step="6">7. SEO</span>
+      <span class="progress-step" data-step="7">8. Аналитика</span>
+      <span class="progress-step" data-step="8">9. ROI</span>
+      <span class="progress-step" data-step="9">10. Расшифровка</span>
+      <span class="progress-step" data-step="10">11. Пример</span>
+      <span class="progress-step" data-step="11">12. Выводы</span>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MAIN ========== -->
+<main class="main-container" id="mainContainer">
+
+<!-- ======================== STEP 0: ДОКУМЕНТЫ ======================== -->
+<section class="step-section active" id="step0">
+  <div class="card">
+    <div class="card-title">
+      <span class="step-badge">Шаг 1</span>
+      Документы и база сайта
+    </div>
+    <p class="card-desc">Загрузите или укажите ссылки на ключевые материалы. Они будут использоваться как база для всех последующих шагов: аналитики, текстов, УТП, объявлений.</p>
+
+    <div class="form-group">
+      <label>1. URL основного сайта / лендинга</label>
+      <div class="hint">Укажите полный адрес, включая https://</div>
+      <input type="url" id="docUrl" placeholder="https://example.ru">
+    </div>
+
+    <div class="form-group">
+      <label>2. ТЗ по продукту / курсу</label>
+      <div class="hint">Ссылка на Google Docs, Notion, либо вставьте текст ТЗ</div>
+      <textarea id="docTZ" rows="3" placeholder="Ссылка или текст ТЗ..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>3. Текущая семантика / ключевые слова</label>
+      <div class="hint">Ссылка на файл или вставьте список ключей (по одному на строку)</div>
+      <textarea id="docSemantic" rows="3" placeholder="Ссылка или список ключей..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>4. Существующие тексты / презентация</label>
+      <div class="hint">Ссылка на текстовые материалы, презентацию продукта, если есть</div>
+      <textarea id="docTexts" rows="3" placeholder="Ссылка или текст..."></textarea>
+    </div>
+
+    <div class="info-box blue">
+      <strong>Совет:</strong> Чем полнее вы заполните эти поля, тем точнее конструктор подготовит УТП, объявления и контент. Если чего-то пока нет — пропустите поле и вернитесь к нему позже.
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <div></div>
+    <button class="btn btn-primary" onclick="goToStep(1)">Далее: Семантика &#8594;</button>
+  </div>
+</section>
+
+<!-- ======================== STEP 1: СЕМАНТИКА ======================== -->
+<section class="step-section" id="step1">
+  <div class="card">
+    <div class="card-title">
+      <span class="step-badge">Шаг 2</span>
+      Семантика и структура
+    </div>
+    <p class="card-desc">Подготовьте структуру сайта и рекламных кампаний: ключевые запросы, кластеры, группы объявлений.</p>
+
+    <div class="form-group">
+      <label>Основные темы и направления</label>
+      <div class="hint">Перечислите главные темы/категории вашего продукта (по одной на строку)</div>
+      <textarea id="semTopics" rows="4" placeholder="Например:&#10;ИИ-курсы для начинающих&#10;Вайбкодинг обучение&#10;Нейросети для бизнеса"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Список ключевых запросов</label>
+      <div class="hint">Вставьте список из Wordstat, Mutagen или Key Collector (по одному на строку)</div>
+      <textarea id="semKeywords" rows="6" placeholder="курсы по нейросетям&#10;обучение вайбкодингу&#10;ии курс для бизнеса&#10;нейросети для начинающих"></textarea>
+    </div>
+
+    <button class="btn btn-primary mt-12" onclick="generateClusters()">Сгенерировать кластеры</button>
+
+    <div id="clusterOutput" class="output-box mt-12" style="display:none;"></div>
+
+    <div class="collapsible mt-16">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">
+        Подсказка: инструменты для сбора семантики
+        <span class="arrow">&#9660;</span>
+      </div>
+      <div class="collapsible-body">
+        <strong>Wordstat (wordstat.yandex.ru)</strong> — бесплатный инструмент Яндекса для оценки частотности запросов. Начните с него.<br><br>
+        <strong>Mutagen (mutagen.ru)</strong> — сервис для оценки конкурентности запросов и подбора низкоконкурентных ключей.<br><br>
+        <strong>Key Collector</strong> — десктопная программа для массового сбора и группировки семантики. Позволяет собирать подсказки, частотности, группировать по кластерам.<br><br>
+        <strong>Just-Magic (just-magic.org)</strong> — сервис для текстового анализа и кластеризации запросов.<br><br>
+        <strong>Pixel Tools (pixeltools.ru)</strong> — онлайн-платформа для SEO-аудита и анализа семантики.
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-ghost" onclick="goToStep(0)">&#8592; Назад</button>
+    <button class="btn btn-primary" onclick="goToStep(2)">Далее: УТП &#8594;</button>
+  </div>
+</section>
+
+<!-- ======================== STEP 2: УТП ======================== -->
+<section class="step-section" id="step2">
+  <div class="card">
+    <div class="card-title">
+      <span class="step-badge">Шаг 3</span>
+      УТП и буллиты
+    </div>
+    <p class="card-desc">Сформируйте сильное уникальное торговое предложение и список ключевых выгод для объявлений и сайта.</p>
+
+    <div class="info-box blue mb-16">
+      <strong>Формула УТП:</strong> «Для кого» + «Какую проблему решаем» + «Чем отличаемся от конкурентов».<br>
+      Например: «Для предпринимателей, которые хотят освоить нейросети — практический курс с личным наставником и гарантией результата за 30 дней».
+    </div>
+
+    <div class="form-group">
+      <label>Целевая аудитория</label>
+      <input type="text" id="utpAudience" placeholder="Для кого ваш продукт? (например: начинающие предприниматели 25-45 лет)">
+    </div>
+
+    <div class="form-group">
+      <label>Главная проблема / боль аудитории</label>
+      <input type="text" id="utpProblem" placeholder="Какую проблему решаете? (например: не умеют использовать ИИ в бизнесе)">
+    </div>
+
+    <div class="form-group">
+      <label>Ваше ключевое отличие</label>
+      <input type="text" id="utpDiff" placeholder="Чем вы лучше конкурентов? (например: практика с реальными проектами)">
+    </div>
+
+    <button class="btn btn-primary mt-12" onclick="generateUTP()">Сгенерировать 3 варианта УТП + 10 буллитов</button>
+
+    <div id="utpOutput" class="output-box mt-12" style="display:none;"></div>
+
+    <div class="form-group mt-16">
+      <label>Ваш финальный вариант УТП (отредактируйте)</label>
+      <textarea id="utpFinal" rows="3" placeholder="Вставьте или напишите итоговый вариант УТП..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Финальные буллиты (выгоды), по одному на строку</label>
+      <textarea id="bulletsFinal" rows="6" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-ghost" onclick="goToStep(1)">&#8592; Назад</button>
+    <button class="btn btn-primary" onclick="goToStep(3)">Далее: Объявления &#8594;</button>
+  </div>
+</section>
+
+<!-- ======================== STEP 3: ОБЪЯВЛЕНИЯ ======================== -->
+<section class="step-section" id="step3">
+  <div class="card">
+    <div class="card-title">
+      <span class="step-badge">Шаг 4</span>
+      Заголовки и объявления (Яндекс.Директ)
+    </div>
+    <p class="card-desc">Подготовьте объявления для поисковых кампаний и РСЯ. Генератор использует ваши УТП и буллиты.</p>
+
+    <div class="form-group">
+      <label>URL целевой страницы</label>
+      <input type="url" id="adPageUrl" placeholder="https://example.ru/landing">
+    </div>
+
+    <div class="form-group">
+      <label>Основной ключевой запрос для группы объявлений</label>
+      <input type="text" id="adKeyword" placeholder="курсы по нейросетям для бизнеса">
+    </div>
+
+    <div class="form-group">
+      <label>Режим генерации</label>
+      <select id="adMode">
+        <option value="neutral">Нейтральный (информационный, без давления)</option>
+        <option value="click">Цепляющий (больше CTR, в рамках модерации)</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary mt-12" onclick="generateAds()">Сгенерировать 10 заголовков и текстов</button>
+
+    <div id="adsOutput" class="output-box mt-12" style="display:none;"></div>
+
+    <div class="collapsible mt-16">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">
+        Подсказка: ограничения Яндекс.Директ по длине
+        <span class="arrow">&#9660;</span>
+      </div>
+      <div class="collapsible-body">
+        <strong>Заголовок 1:</strong> до 56 символов (включая пробелы). Это основной заголовок — должен содержать ключевой запрос.<br><br>
+        <strong>Заголовок 2:</strong> до 30 символов. Дополнительный — часто используется для УТП или призыва к действию.<br><br>
+        <strong>Текст объявления:</strong> до 81 символа. Раскройте выгоду, укажите цену или спецпредложение, добавьте призыв к действию.<br><br>
+        <strong>Отображаемая ссылка:</strong> до 20 символов. Используйте ключевое слово (например: /курсы-ии).<br><br>
+        <strong>Уточнения:</strong> до 25 символов каждое, всего до 4 штук в показе. Используйте для конкурентных преимуществ.
+      </div>
+    </div>
+
+    <div class="collapsible">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">
+        Подсказка: что такое CTR, CPC, CPM, CR и почему это важно
+        <span class="arrow">&#9660;</span>
+      </div>
+      <div class="collapsible-body">
+        <strong>CTR (Click-Through Rate)</strong> — кликабельность. Формула: (Клики / Показы) × 100%. Высокий CTR = объявление релевантно аудитории. Для поиска хороший CTR — от 5%, для РСЯ — от 0.5%.<br><br>
+        <strong>CPC (Cost Per Click)</strong> — стоимость клика. Формула: Расходы / Клики. Зависит от конкуренции, ставок и CTR. Чем выше CTR, тем ниже CPC при прочих равных.<br><br>
+        <strong>CPM (Cost Per Mille)</strong> — стоимость 1000 показов. Формула: (Расходы / Показы) × 1000. Важен для охватных и медийных кампаний.<br><br>
+        <strong>CR (Conversion Rate)</strong> — конверсия. Доля пользователей, совершивших целевое действие (заявку, покупку). Формула: (Конверсии / Клики) × 100%.
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-ghost" onclick="goToStep(2)">&#8592; Назад</button>
+    <button class="btn btn-primary" onclick="goToStep(4)">Далее: Быстрые ссылки &#8594;</button>
+  </div>
+</section>
+
+<!-- ======================== STEP 4: БЫСТРЫЕ ССЫЛКИ ======================== -->
+<section class="step-section" id="step4">
+  <div class="card">
+    <div class="card-title">
+      <span class="step-badge">Шаг 5</span>
+      Быстрые ссылки и расширения
+    </div>
+    <p class="card-desc">Усильте объявления дополнительными элементами: быстрые ссылки, уточнения, визитка.</p>
+
+    <div class="form-group">
+      <label>Разделы сайта (перечислите, по одному на строку)</label>
+      <div class="hint">Например: Программа курса, Отзывы, FAQ, Цены, О преподавателе</div>
+      <textarea id="fastLinksPages" rows="4" placeholder="Программа курса&#10;Отзывы учеников&#10;Цены и тарифы&#10;Частые вопросы"></textarea>
+    </div>
+
+    <button class="btn btn-primary mt-12" onclick="generateFastLinks()">Сгенерировать быстрые ссылки и уточнения</button>
+
+    <div id="fastLinksOutput" class="output-box mt-12" style="display:none;"></div>
+
+    <div class="collapsible mt-16">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">
+        Подсказка: требования к быстрым ссылкам Яндекс.Директ
+        <span class="arrow">&#9660;</span>
+      </div>
+      <div class="collapsible-body">
+        <strong>Быстрые ссылки:</strong> до 8 ссылок на объявление, в показе отображается до 4. Текст быстрой ссылки — до 30 символов. Описание — до 60 символов. Каждая ссылка должна вести на уникальную страницу.<br><br>
+        <strong>Уточнения:</strong> до 25 символов каждое. Отображается до 4 уточнений. Используйте для преимуществ: «Сертификат», «Рассрочка 0%», «Поддержка 24/7».<br><br>
+        <strong>Визитка:</strong> добавьте адрес, телефон, часы работы — это увеличивает площадь объявления и доверие.
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-ghost" onclick="goToStep(3)">&#8592; Назад</button>
+    <button class="btn btn-primary" onclick="goToStep(5)">Далее: Креативы &#8594;</button>
+  </div>
+</section>
+
+<!-- ======================== STEP 5: КРЕАТИВЫ ======================== -->
+<section class="step-section" id="step5">
+  <div class="card">
+    <div class="card-title">
+      <span class="step-badge">Шаг 6</span>
+      Креативы и промпты (РСЯ / баннеры)
+    </div>
+    <p class="card-desc">Подготовьте идеи баннеров и промпты для генерации изображений нейросетями (Kandinsky, Шедеврум).</p>
+
+    <div class="form-group">
+      <label>Ключевая группа / тема баннера</label>
+      <input type="text" id="creativeTopic" placeholder="Например: курс по вайбкодингу для предпринимателей">
+    </div>
+
+    <div class="form-group">
+      <label>Желаемый стиль визуала</label>
+      <select id="creativeStyle">
+        <option value="modern">Современный / технологичный</option>
+        <option value="warm">Тёплый / человечный</option>
+        <option value="bold">Яркий / контрастный</option>
+        <option value="minimal">Минималистичный</option>
+        <option value="photo">Фото-реалистичный</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Основная эмоция / посыл</label>
+      <input type="text" id="creativeEmotion" placeholder="Например: уверенность, рост, свобода, успех">
+    </div>
+
+    <button class="btn btn-primary mt-12" onclick="generateCreatives()">Сгенерировать идеи баннеров + промпты для нейросетей</button>
+
+    <div id="creativesOutput" class="output-box mt-12" style="display:none;"></div>
+
+    <div class="collapsible mt-16">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">
+        Подсказка: соответствие креатива контенту страницы
+        <span class="arrow">&#9660;</span>
+      </div>
+      <div class="collapsible-body">
+        Баннеры в РСЯ должны соответствовать контенту посадочной страницы и интенту пользователя. Если баннер обещает «бесплатный вебинар», страница должна предлагать именно это. Несоответствие ведёт к высокому показателю отказов и снижению качества рекламы.<br><br>
+        <strong>Рекомендуемые размеры баннеров для РСЯ:</strong> 240×400, 300×250, 300×500, 300×600, 336×280, 728×90, 1456×180, 970×250. Подготовьте минимум 3-4 размера.<br><br>
+        <strong>Kandinsky (fusionbrain.ai)</strong> — бесплатная нейросеть от Сбера для генерации изображений на русском языке.<br>
+        <strong>Шедеврум (shedevrum.ai)</strong> — генератор изображений от Яндекса, хорошо понимает русские промпты.
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-ghost" onclick="goToStep(4)">&#8592; Назад</button>
+    <button class="btn btn-primary" onclick="goToStep(6)">Далее: SEO &#8594;</button>
+  </div>
+</section>
+
+<!-- ======================== STEP 6: SEO ======================== -->
+<section class="step-section" id="step6">
+  <div class="card">
+    <div class="card-title">
+      <span class="step-badge">Шаг 7</span>
+      SEO и контент под Яндекс
+    </div>
+    <p class="card-desc">Сайт должен соответствовать запросам пользователей и стандартам E‑E‑A‑T: опыт, экспертность, авторитетность, надёжность.</p>
+
+    <div class="form-group">
+      <label>Страница для SEO-оптимизации</label>
+      <input type="url" id="seoPageUrl" placeholder="https://example.ru/page">
+    </div>
+
+    <div class="form-group">
+      <label>Ключевой кластер (запросы для этой страницы)</label>
+      <textarea id="seoCluster" rows="3" placeholder="курсы по нейросетям&#10;обучение нейросетям онлайн&#10;ии курсы 2026"></textarea>
+    </div>
+
+    <button class="btn btn-primary mt-12" onclick="generateSEO()">Сгенерировать ТЗ + черновик текста + метаданные</button>
+
+    <div id="seoOutput" class="output-box mt-12" style="display:none;"></div>
+
+    <div class="info-box orange mt-16">
+      <strong>Важно:</strong> ИИ-генерируемый текст — это черновик. Обязательно отредактируйте его, добавьте личный опыт, проверьте факты, укажите автора с регалиями. Яндекс ценит «человеческий» контент и E-E-A-T-сигналы.
+    </div>
+
+    <div class="mt-20">
+      <label class="fw-600 text-sm">Чек-лист E-E-A-T для страницы:</label>
+      <ul class="checklist mt-8">
+        <li><input type="checkbox"> Указан автор статьи с фото, регалиями и опытом</li>
+        <li><input type="checkbox"> Есть страница «О компании / Об эксперте» с подробной информацией</li>
+        <li><input type="checkbox"> Указаны контактные данные: телефон, e-mail, адрес</li>
+        <li><input type="checkbox"> Есть реквизиты компании (ИНН, ОГРН)</li>
+        <li><input type="checkbox"> Размещены реальные отзывы клиентов / учеников</li>
+        <li><input type="checkbox"> Есть кейсы и примеры результатов</li>
+        <li><input type="checkbox"> Указана дата публикации и последнего обновления</li>
+        <li><input type="checkbox"> Сайт на HTTPS, есть политика конфиденциальности</li>
+        <li><input type="checkbox"> Используется разметка Schema.org (Author, Organization, FAQ)</li>
+        <li><input type="checkbox"> Контент уникален, проверен на плагиат и фактическую точность</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-ghost" onclick="goToStep(5)">&#8592; Назад</button>
+    <button class="btn btn-primary" onclick="goToStep(7)">Далее: Аналитика &#8594;</button>
+  </div>
+</section>
+
+<!-- ======================== STEP 7: АНАЛИТИКА ======================== -->
+<section class="step-section" id="step7">
+  <div class="card">
+    <div class="card-title">
+      <span class="step-badge">Шаг 8</span>
+      Аналитика и параметры для ROI
+    </div>
+    <p class="card-desc">Введите данные рекламной кампании. Каждое поле снабжено подсказкой — где взять эту метрику и что она означает.</p>
+
+    <!-- VIEWS -->
+    <div class="form-group">
+      <label>1. Показы (Views / Impressions)</label>
+      <input type="number" id="roiViews" min="0" placeholder="Например: 80000">
+      <div class="collapsible mt-8">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          Где взять? Что это?
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="collapsible-body">
+          <strong>Показы</strong> — сколько раз ваше объявление было показано пользователям.<br>
+          <strong>Где найти:</strong> Яндекс.Директ → Статистика → Статистика по кампаниям. Столбец «Показы». Также в Яндекс.Метрике → Отчёты → Источники → Директ, сводка.<br>
+          <strong>Зачем:</strong> базовая метрика охвата. Используется для расчёта CTR и CPM.
+        </div>
+      </div>
+    </div>
+
+    <!-- CLICKS -->
+    <div class="form-group">
+      <label>2. Клики (Clicks)</label>
+      <input type="number" id="roiClicks" min="0" placeholder="Например: 2000">
+      <div class="collapsible mt-8">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          Где взять? Что это?
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="collapsible-body">
+          <strong>Клики</strong> — количество переходов по вашему объявлению на сайт.<br>
+          <strong>Где найти:</strong> Яндекс.Директ → Статистика → столбец «Клики». Для проверки: Яндекс.Метрика → Источники → Директ, сводка → Визиты.<br>
+          <strong>Зачем:</strong> используется для расчёта CTR, CPC и оценки привлекательности объявлений.
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPENSES -->
+    <div class="form-group">
+      <label>3. Расходы (Expenses / Бюджет), ₽</label>
+      <input type="number" id="roiExpenses" min="0" step="0.01" placeholder="Например: 30000">
+      <div class="collapsible mt-8">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          Где взять? Что это?
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="collapsible-body">
+          <strong>Расходы</strong> — сумма, потраченная на рекламную кампанию за выбранный период.<br>
+          <strong>Где найти:</strong> Яндекс.Директ → Статистика → столбец «Расход (руб.)». Или: Мои кампании → Общая статистика → Расход с НДС / без НДС.<br>
+          <strong>Зачем:</strong> базовая метрика для ROI, CPC, CPA, CPS. Учитывайте также затраты на специалиста, если хотите полную картину.
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="form-group">
+      <label>4. Лиды / заявки (Orders)</label>
+      <input type="number" id="roiOrders" min="0" placeholder="Например: 260">
+      <div class="collapsible mt-8">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          Где взять? Что это?
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="collapsible-body">
+          <strong>Лиды / заявки</strong> — количество пользователей, оставивших заявку, заполнивших форму, позвонивших.<br>
+          <strong>Где найти:</strong> Яндекс.Метрика → Отчёты → Конверсии. Убедитесь, что настроены цели: «Отправка формы», «Клик по телефону», «Запись на вебинар». Также: CRM-система → Новые лиды за период.<br>
+          <strong>Важно:</strong> считайте только «главные» цели (заявки, звонки), не смешивайте со второстепенными (просмотр страницы, время на сайте).
+        </div>
+      </div>
+    </div>
+
+    <!-- SALES -->
+    <div class="form-group">
+      <label>5. Продажи (Sales)</label>
+      <input type="number" id="roiSales" min="0" placeholder="Например: 80">
+      <div class="collapsible mt-8">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          Где взять? Что это?
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="collapsible-body">
+          <strong>Продажи</strong> — количество оплаченных заказов / курсов по этому трафику.<br>
+          <strong>Где найти:</strong> CRM-система (AmoCRM, Bitrix24 и др.) → Сделки → Статус «Оплачено» за период. Если у вас онлайн-курс: личный кабинет платёжной системы (ЮKassa, Robokassa и др.) → Успешные платежи.<br>
+          <strong>Зачем:</strong> используется для CPS (стоимость продажи) и расчёта дохода.
+        </div>
+      </div>
+    </div>
+
+    <!-- INCOME -->
+    <div class="form-group">
+      <label>6. Доход (Income / выручка), ₽</label>
+      <input type="number" id="roiIncome" min="0" step="0.01" placeholder="Например: 200000">
+      <div class="collapsible mt-8">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          Где взять? Что это?
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="collapsible-body">
+          <strong>Доход</strong> — сумма всех оплат, полученных от клиентов, привлечённых этой рекламной кампанией.<br>
+          <strong>Где найти:</strong> CRM → Доход по сделкам за период. Платёжная система → Сумма успешных платежей. Если доход неизвестен — введите «Кол-во продаж × Цена продукта».<br>
+          <strong>Зачем:</strong> главная метрика для расчёта ROI и прибыли.
+        </div>
+      </div>
+    </div>
+
+    <!-- PRICE -->
+    <div class="form-group">
+      <label>7. Цена продукта / курса, ₽</label>
+      <input type="number" id="roiPrice" min="0" step="0.01" placeholder="Например: 2500">
+      <div class="collapsible mt-8">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          Зачем это поле?
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="collapsible-body">
+          Если вы не знаете точный доход, но знаете количество продаж и цену продукта — конструктор рассчитает доход автоматически: <strong>Доход = Продажи × Цена</strong>.<br>
+          Если поле «Доход» уже заполнено, цена используется для расчёта среднего чека (APV).
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box green mt-16">
+      <strong>Готово!</strong> После ввода данных перейдите к следующему шагу — ROI-калькулятор рассчитает все метрики автоматически.
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-ghost" onclick="goToStep(6)">&#8592; Назад</button>
+    <button class="btn btn-accent btn-lg" onclick="goToStep(8)">Далее: ROI-калькулятор &#8594;</button>
+  </div>
+</section>
+
+<!-- ======================== STEP 8: ROI КАЛЬКУЛЯТОР ======================== -->
+<section class="step-section" id="step8">
+  <div class="card">
+    <div class="card-title">
+      <span class="step-badge">Шаг 9</span>
+      ROI-калькулятор
+    </div>
+    <p class="card-desc">Финальный расчёт эффективности вашей рекламной кампании. Данные подставлены из предыдущего шага — вы можете отредактировать их.</p>
+
+    <div class="two-col">
+      <div class="form-group">
+        <label>Показы</label>
+        <input type="number" id="calcViews" min="0" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label>Клики</label>
+        <input type="number" id="calcClicks" min="0" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label>Расходы, ₽</label>
+        <input type="number" id="calcExpenses" min="0" step="0.01" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label>Лиды / заявки</label>
+        <input type="number" id="calcOrders" min="0" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label>Продажи</label>
+        <input type="number" id="calcSales" min="0" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label>Доход, ₽</label>
+        <input type="number" id="calcIncome" min="0" step="0.01" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label>Цена продукта, ₽</label>
+        <input type="number" id="calcPrice" min="0" step="0.01" placeholder="0">
+      </div>
+    </div>
+
+    <div class="text-center mt-20">
+      <button class="btn btn-accent btn-lg" onclick="calculateROI()">Рассчитать ROI и все метрики</button>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="roiResults" style="display:none;">
+      <div class="metrics-grid mt-24" id="metricsGrid"></div>
+      <div class="roi-result-text mt-20" id="roiResultText"></div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-ghost" onclick="goToStep(7)">&#8592; Назад</button>
+    <button class="btn btn-primary" onclick="goToStep(9)">Далее: Расшифровка &#8594;</button>
+  </div>
+</section>
+
+<!-- ======================== STEP 9: РАСШИФРОВКА ======================== -->
+<section class="step-section" id="step9">
+  <div class="card">
+    <div class="card-title">
+      <span class="step-badge">Шаг 10</span>
+      Как читать результаты
+    </div>
+    <p class="card-desc">Рекомендации по интерпретации ключевых метрик и принятию решений.</p>
+
+    <h3 style="font-size:0.95rem; margin-bottom:12px; color:var(--gray-800);">ROI (Return on Investment)</h3>
+    <div class="info-box red mb-12">
+      <strong>ROI &lt; 0%</strong> — кампания убыточна. Каждый вложенный рубль не возвращается. Действия: снижайте расходы, повышайте конверсию сайта, пересмотрите оффер и цену, проверьте минус-слова.
+    </div>
+    <div class="info-box orange mb-12">
+      <strong>ROI 0–50%</strong> — кампания на грани окупаемости. Действия: оптимизируйте объявления (тексты, заголовки), улучшайте посадочную страницу, тестируйте разные УТП, работайте над воронкой продаж.
+    </div>
+    <div class="info-box green mb-12">
+      <strong>ROI 50–100%</strong> — кампания окупается, но есть значительный потенциал роста. Масштабируйте то, что работает, отключайте неэффективные группы.
+    </div>
+    <div class="info-box blue mb-16">
+      <strong>ROI &gt; 100%</strong> — отличный результат. Каждый рубль приносит более рубля прибыли сверху. Рассмотрите увеличение бюджета и масштабирование на новые сегменты.
+    </div>
+
+    <h3 style="font-size:0.95rem; margin-bottom:12px; color:var(--gray-800);">CTR (кликабельность)</h3>
+    <p style="font-size:0.85rem; color:var(--gray-700); margin-bottom:16px; line-height:1.7;">
+      Низкий CTR — проблема в релевантности объявления запросу, в заголовках или креативах. Проверьте: содержат ли заголовки ключевой запрос? Привлекателен ли текст? Используете ли вы расширения (быстрые ссылки, уточнения)? Для поиска ориентир — от 5%, для РСЯ — от 0.3–1%.
+    </p>
+
+    <h3 style="font-size:0.95rem; margin-bottom:12px; color:var(--gray-800);">CPC (стоимость клика)</h3>
+    <p style="font-size:0.85rem; color:var(--gray-700); margin-bottom:16px; line-height:1.7;">
+      Высокий CPC — пересмотрите ставки, добавьте минус-слова, проверьте площадки в РСЯ (отключите неэффективные), повысьте CTR (это снижает CPC при автоматических стратегиях). Сравнивайте CPC с вашей допустимой стоимостью привлечения клиента.
+    </p>
+
+    <h3 style="font-size:0.95rem; margin-bottom:12px; color:var(--gray-800);">CPA и CPS</h3>
+    <p style="font-size:0.85rem; color:var(--gray-700); margin-bottom:16px; line-height:1.7;">
+      CPA (стоимость заявки) и CPS (стоимость продажи) — сравнивайте с целевой стоимостью лида/продажи для вашего бизнеса. Если CPA или CPS превышают маржу с одного клиента — кампания нерентабельна даже при положительном ROI по другим метрикам. Формулы: CPA = Расходы / Лиды, CPS = Расходы / Продажи.
+    </p>
+
+    <h3 style="font-size:0.95rem; margin-bottom:12px; color:var(--gray-800);">APV и APC</h3>
+    <p style="font-size:0.85rem; color:var(--gray-700); line-height:1.7;">
+      <strong>APV (Average Purchase Value)</strong> — средний чек: Доход / Продажи. Помогает оценить ценность одной продажи.<br>
+      <strong>APC (Average Profit per Click)</strong> — средняя прибыль на клик: (Доход − Расходы) / Клики. Показывает, сколько «чистых» денег приносит каждый клик.
+    </p>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-ghost" onclick="goToStep(8)">&#8592; Назад</button>
+    <button class="btn btn-primary" onclick="goToStep(10)">Далее: Пример расчёта &#8594;</button>
+  </div>
+</section>
+
+<!-- ======================== STEP 10: ПРИМЕР ======================== -->
+<section class="step-section" id="step10">
+  <div class="card">
+    <div class="card-title">
+      <span class="step-badge">Шаг 11</span>
+      Пример расчёта: ИИ-курс по вайбкодингу
+    </div>
+    <p class="card-desc">Бюджет уменьшен в 2 раза от стандартного. Демонстрация работы ROI-калькулятора на реальном кейсе.</p>
+
+    <div class="info-box blue mb-16">
+      <strong>Исходные данные:</strong><br>
+      Показов: 80 000 · Кликов: 2 000 · Расходы: 30 000 ₽ (бюджет уменьшен в 2 раза) · Лидов: 260 · Продаж: 80 · Доход: 200 000 ₽
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card positive">
+        <div class="metric-value">567%</div>
+        <div class="metric-label">ROI</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">2.5%</div>
+        <div class="metric-label">CTR</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">15 ₽</div>
+        <div class="metric-label">CPC</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">375 ₽</div>
+        <div class="metric-label">CPM</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">115 ₽</div>
+        <div class="metric-label">CPA</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">375 ₽</div>
+        <div class="metric-label">CPS</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">2 500 ₽</div>
+        <div class="metric-label">APV (ср. чек)</div>
+      </div>
+      <div class="metric-card positive">
+        <div class="metric-value">85 ₽</div>
+        <div class="metric-label">APC (прибыль/клик)</div>
+      </div>
+      <div class="metric-card positive">
+        <div class="metric-value">170 000 ₽</div>
+        <div class="metric-label">Чистая прибыль</div>
+      </div>
+    </div>
+
+    <div class="roi-result-text mt-20">
+      При бюджете <strong>30 000 ₽</strong> на трафик ИИ-курс по вайбкодингу собрал <strong>80 000 показов</strong> и <strong>2 000 кликов</strong> (CPC 15 ₽).<br><br>
+      <strong>260 человек</strong> оставили заявки, <strong>80 оплатили курс</strong>, доход составил <strong>200 000 ₽</strong>.<br><br>
+      Чистая прибыль — <strong>170 000 ₽</strong>, ROI ≈ <strong>567%</strong>, то есть каждый рубль рекламы вернул почти <strong>5,7 рубля сверху</strong>.
+    </div>
+
+    <div class="text-center mt-20">
+      <button class="btn btn-primary btn-sm" onclick="fillExampleData()">Заполнить ROI-калькулятор этими данными</button>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-ghost" onclick="goToStep(9)">&#8592; Назад</button>
+    <button class="btn btn-primary" onclick="goToStep(11)">Далее: Выводы &#8594;</button>
+  </div>
+</section>
+
+<!-- ======================== STEP 11: ВЫВОДЫ ======================== -->
+<section class="step-section" id="step11">
+  <div class="card">
+    <div class="card-title">
+      <span class="step-badge">Шаг 12</span>
+      Выводы и рекомендации
+    </div>
+    <p class="card-desc">Итоговые принципы работы с конструктором и контекстной рекламой в Рунете.</p>
+
+    <div class="info-box blue mb-16">
+      <strong>Конструктор ведёт от структуры до денег.</strong> Путь пользователя: сайт → семантика → УТП → заголовки и объявления → креативы → SEO-контент → аналитика → ROI. Это не просто генератор объявлений, а полноценный маршрут от контента под Яндекс до измеримых финансовых результатов.
+    </div>
+
+    <div class="info-box green mb-16">
+      <strong>ROI-калькулятор помогает принимать решения:</strong> масштабировать кампанию, менять цену продукта/курса, оптимизировать связку «объявление → сайт → оффер». Без измеримых данных реклама — это расход, а не инвестиция.
+    </div>
+
+    <div class="info-box orange mb-16">
+      <strong>Для русскоязычного рынка критично:</strong><br>
+      — Учитывать специфику Яндекса (алгоритмы, модерация, форматы объявлений).<br>
+      — Использовать локальные сервисы: Wordstat, Mutagen, Key Collector, Pixel Tools, Яндекс.Метрика.<br>
+      — Адаптировать тексты и креативы под реальный русский язык и поведение аудитории.<br>
+      — Применять Kandinsky / Шедеврум для генерации визуалов на русском языке.
+    </div>
+
+    <p style="font-size:0.88rem; color:var(--gray-700); line-height:1.7; margin-top:16px;">
+      Используйте конструктор итеративно: запустите кампанию → соберите данные за 1–2 недели → внесите метрики в калькулятор → оптимизируйте объявления, сайт и оффер → повторите цикл. Каждая итерация должна приближать вас к целевому ROI.
+    </p>
+  </div>
+
+  <!-- ===== LEGAL / ДОГОВОРЫ ===== -->
+  <div class="legal-section">
+    <div class="card">
+      <div class="card-title">Документы сайта (договоры, оферты, политики)</div>
+      <p class="card-desc">Введите или вставьте тексты юридических документов вашего сайта. Они будут сохранены локально.</p>
+
+      <div class="legal-grid">
+        <div class="legal-cell">
+          <label>Договор оферты</label>
+          <textarea id="legalOffer" placeholder="Вставьте текст договора оферты или ссылку на документ..."></textarea>
+        </div>
+        <div class="legal-cell">
+          <label>Информация о компании / ИП</label>
+          <textarea id="legalInfo" placeholder="Реквизиты, ИНН, ОГРН, юридический адрес..."></textarea>
+        </div>
+        <div class="legal-cell">
+          <label>Политика конфиденциальности</label>
+          <textarea id="legalPrivacy" placeholder="Текст политики обработки персональных данных..."></textarea>
+        </div>
+        <div class="legal-cell">
+          <label>Политика безопасности</label>
+          <textarea id="legalSecurity" placeholder="Текст политики безопасности, правила использования сайта..."></textarea>
+        </div>
+      </div>
+
+      <div class="text-center mt-16">
+        <button class="btn btn-outline btn-sm" onclick="saveLegalDocs()">Сохранить документы локально</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-ghost" onclick="goToStep(10)">&#8592; Назад</button>
+    <button class="btn btn-success btn-lg" onclick="exportAll()">Экспортировать все данные</button>
+  </div>
+</section>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="site-footer">
+  <div>&copy; 2026. Конструктор «Контекстная реклама сайта» с ROI-калькулятором</div>
+  <div class="footer-author">
+    Автор: LarisaM &nbsp;|&nbsp; Контакт: <a href="mailto:semiramida7@bk.ru">semiramida7@bk.ru</a><br>
+    Яндекс.Директ · РСЯ · Нейросети · Рунет
+  </div>
+</footer>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+// ===== AUTOBLOCK AFTER 7 DAYS =====
+(function() {
+  const STORAGE_KEY = 'ctx_ad_constructor_first_visit';
+  const LOCK_DAYS = 7;
+  let firstVisit = localStorage.getItem(STORAGE_KEY);
+  if (!firstVisit) {
+    firstVisit = Date.now().toString();
+    localStorage.setItem(STORAGE_KEY, firstVisit);
+  }
+  const elapsed = Date.now() - parseInt(firstVisit, 10);
+  const msInDay = 86400000;
+  if (elapsed > LOCK_DAYS * msInDay) {
+    document.getElementById('lockOverlay').classList.add('active');
+  }
+})();
+
+// ===== STEP NAVIGATION =====
+const totalSteps = 12;
+let currentStep = 0;
+
+function goToStep(n) {
+  if (n < 0 || n >= totalSteps) return;
+  document.getElementById('step' + currentStep).classList.remove('active');
+  document.getElementById('step' + n).classList.add('active');
+
+  // Update progress
+  const steps = document.querySelectorAll('.progress-step');
+  steps.forEach((s, i) => {
+    s.classList.remove('active');
+    if (i < n) s.classList.add('done');
+    if (i === n) s.classList.add('active');
+  });
+
+  const fill = ((n) / (totalSteps - 1)) * 100;
+  document.getElementById('progressFill').style.width = fill + '%';
+
+  currentStep = n;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Auto-fill ROI calculator from analytics
+  if (n === 8) {
+    autoFillCalc();
+  }
+}
+
+// Progress step clicks
+document.querySelectorAll('.progress-step').forEach(s => {
+  s.addEventListener('click', () => {
+    goToStep(parseInt(s.dataset.step));
+  });
+});
+
+// ===== COLLAPSIBLE =====
+function toggleCollapsible(header) {
+  header.parentElement.classList.toggle('open');
+}
+
+// ===== GENERATE CLUSTERS =====
+function generateClusters() {
+  const topics = document.getElementById('semTopics').value.trim();
+  const keywords = document.getElementById('semKeywords').value.trim();
+  if (!topics && !keywords) {
+    alert('Заполните хотя бы одно поле: темы или ключевые запросы.');
+    return;
+  }
+
+  const topicList = topics ? topics.split('\n').filter(t => t.trim()) : [];
+  const kwList = keywords ? keywords.split('\n').filter(k => k.trim()) : [];
+
+  let output = '══════════════════════════════════════\n';
+  output += '  КЛАСТЕРЫ И СТРУКТУРА КАМПАНИЙ\n';
+  output += '══════════════════════════════════════\n\n';
+
+  if (topicList.length === 0) {
+    topicList.push('Основная тема');
+  }
+
+  topicList.forEach((topic, i) => {
+    output += `📁 РАЗДЕЛ ${i + 1}: ${topic.trim()}\n`;
+    output += `   └─ Страница: /${transliterate(topic.trim())}\n`;
+    output += `   └─ Группа объявлений: «${topic.trim()}»\n`;
+    output += `   └─ Ключевые слова:\n`;
+
+    const relevantKw = kwList.filter((kw, idx) => idx % topicList.length === i || topicList.length === 1);
+    if (relevantKw.length > 0) {
+      relevantKw.forEach(kw => {
+        output += `      • ${kw.trim()}\n`;
+      });
+    } else {
+      output += `      • [добавьте ключевые слова]\n`;
+    }
+    output += '\n';
+  });
+
+  output += '──────────────────────────────────────\n';
+  output += `Всего разделов: ${topicList.length}\n`;
+  output += `Всего ключевых слов: ${kwList.length}\n`;
+  output += '\nРекомендация: распределите ключи по кластерам\nвручную для максимальной релевантности.';
+
+  const el = document.getElementById('clusterOutput');
+  el.textContent = output;
+  el.style.display = 'block';
+  el.classList.add('generated');
+}
+
+function transliterate(text) {
+  const map = {'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'yo','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya',' ':'-'};
+  return text.toLowerCase().split('').map(c => map[c] || c).join('').replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-');
+}
+
+// ===== GENERATE UTP =====
+function generateUTP() {
+  const audience = document.getElementById('utpAudience').value.trim() || 'вашу целевую аудиторию';
+  const problem = document.getElementById('utpProblem').value.trim() || 'ключевую проблему';
+  const diff = document.getElementById('utpDiff').value.trim() || 'уникальное преимущество';
+  const siteName = document.getElementById('docUrl').value.trim() || 'вашего продукта';
+
+  let output = '══════════════════════════════════════\n';
+  output += '  3 ВАРИАНТА УТП\n';
+  output += '══════════════════════════════════════\n\n';
+
+  output += `1️⃣  Для ${audience}: решаем ${problem} с помощью ${diff}. Результат — через 30 дней или вернём деньги.\n\n`;
+  output += `2️⃣  ${capitalizeFirst(diff)} для тех, кто устал от ${problem}. Присоединяйтесь к ${audience} — уже более 500 довольных клиентов.\n\n`;
+  output += `3️⃣  Единственный продукт, где ${audience} получает ${diff}. Забудьте про ${problem} — начните прямо сейчас.\n\n`;
+
+  output += '══════════════════════════════════════\n';
+  output += '  10 БУЛЛИТОВ (ВЫГОДЫ)\n';
+  output += '══════════════════════════════════════\n\n';
+
+  const bullets = [
+    `Практический результат с первого дня обучения`,
+    `Личный наставник и обратная связь на каждом этапе`,
+    `Доступ к закрытому сообществу ${audience}`,
+    `Гарантия результата или возврат оплаты`,
+    `${capitalizeFirst(diff)} — то, чего нет у конкурентов`,
+    `Более 50 практических заданий и реальных кейсов`,
+    `Сертификат по окончании, подтверждающий навыки`,
+    `Поддержка 24/7 в чате и на вебинарах`,
+    `Регулярные обновления программы под актуальные тренды`,
+    `Специальные условия для ранней записи и рассрочка 0%`
+  ];
+
+  bullets.forEach((b, i) => {
+    output += `${i + 1}. ${b}\n`;
+  });
+
+  const el = document.getElementById('utpOutput');
+  el.textContent = output;
+  el.style.display = 'block';
+  el.classList.add('generated');
+}
+
+function capitalizeFirst(s) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+// ===== GENERATE ADS =====
+function generateAds() {
+  const keyword = document.getElementById('adKeyword').value.trim() || 'ваш ключевой запрос';
+  const mode = document.getElementById('adMode').value;
+  const utp = document.getElementById('utpFinal').value.trim() || 'Практический курс с гарантией результата';
+  const url = document.getElementById('adPageUrl').value.trim() || 'example.ru';
+
+  const neutralHeads = [
+    `${capitalizeFirst(keyword)} — обучение с нуля`,
+    `${capitalizeFirst(keyword)} онлайн | Практика`,
+    `Освойте ${keyword} за 30 дней`,
+    `${capitalizeFirst(keyword)} с наставником`,
+    `Курс: ${keyword} | Старт сейчас`,
+    `${capitalizeFirst(keyword)} — новый набор`,
+    `Обучение ${keyword} | Сертификат`,
+    `${capitalizeFirst(keyword)} для начинающих`,
+    `Практический курс ${keyword}`,
+    `${capitalizeFirst(keyword)} | Результат с 1 дня`
+  ];
+
+  const clickHeads = [
+    `${capitalizeFirst(keyword)} — скидка 40% только сегодня`,
+    `Хватит тратить время! ${capitalizeFirst(keyword)} с нуля`,
+    `${capitalizeFirst(keyword)} — 80 учеников уже зарабатывают`,
+    `Бесплатный вебинар: ${keyword}`,
+    `${capitalizeFirst(keyword)} — места заканчиваются!`,
+    `Начни зарабатывать: ${keyword} за 30 дней`,
+    `${capitalizeFirst(keyword)} | Гарантия или возврат`,
+    `${capitalizeFirst(keyword)} — твой шанс в 2026`,
+    `Секрет успеха: ${keyword} на практике`,
+    `${capitalizeFirst(keyword)} | Рассрочка 0% + подарок`
+  ];
+
+  const heads = mode === 'click' ? clickHeads : neutralHeads;
+
+  let output = '══════════════════════════════════════\n';
+  output += `  10 ОБЪЯВЛЕНИЙ (${mode === 'click' ? 'ЦЕПЛЯЮЩИЙ РЕЖИМ' : 'НЕЙТРАЛЬНЫЙ РЕЖИМ'})\n`;
+  output += '══════════════════════════════════════\n\n';
+
+  heads.forEach((h, i) => {
+    const truncH = h.substring(0, 56);
+    const text2 = utp.substring(0, 30);
+    const bodyTexts = [
+      `${utp.substring(0, 60)}. Записывайтесь!`,
+      `Практика на реальных проектах. ${utp.substring(0, 40)}.`,
+      `Старт нового потока. ${utp.substring(0, 45)}. Жмите!`,
+      `Наставник + сообщество. ${utp.substring(0, 40)}.`,
+      `Результат с первого дня. ${utp.substring(0, 38)}. Узнайте!`
+    ];
+    const body = bodyTexts[i % bodyTexts.length].substring(0, 81);
+
+    output += `───── Объявление ${i + 1} ─────\n`;
+    output += `Заголовок 1 (${truncH.length} зн.): ${truncH}\n`;
+    output += `Заголовок 2 (${text2.length} зн.): ${text2}\n`;
+    output += `Текст (${body.length} зн.): ${body}\n`;
+    output += `URL: ${url}\n\n`;
+  });
+
+  const el = document.getElementById('adsOutput');
+  el.textContent = output;
+  el.style.display = 'block';
+  el.classList.add('generated');
+}
+
+// ===== GENERATE FAST LINKS =====
+function generateFastLinks() {
+  const pages = document.getElementById('fastLinksPages').value.trim();
+  const bullets = document.getElementById('bulletsFinal').value.trim();
+
+  const pageList = pages ? pages.split('\n').filter(p => p.trim()) : ['Главная', 'О курсе', 'Отзывы', 'FAQ'];
+
+  let output = '══════════════════════════════════════\n';
+  output += '  БЫСТРЫЕ ССЫЛКИ\n';
+  output += '══════════════════════════════════════\n\n';
+
+  pageList.slice(0, 8).forEach((p, i) => {
+    const name = p.trim().substring(0, 30);
+    output += `${i + 1}. «${name}» → /${transliterate(p.trim())}\n`;
+    output += `   Описание: Узнайте подробнее о разделе «${name}»\n\n`;
+  });
+
+  output += '══════════════════════════════════════\n';
+  output += '  УТОЧНЕНИЯ (до 25 символов)\n';
+  output += '══════════════════════════════════════\n\n';
+
+  const defaultClarifications = ['Сертификат', 'Рассрочка 0%', 'Поддержка 24/7', 'Гарантия результата', 'Старт — сегодня', 'Практика с нуля'];
+  const bulletList = bullets ? bullets.split('\n').filter(b => b.trim()).map(b => b.replace(/^\d+[\.\)]\s*/, '').substring(0, 25)) : [];
+  const clarifications = bulletList.length >= 4 ? bulletList : defaultClarifications;
+
+  clarifications.slice(0, 6).forEach((c, i) => {
+    output += `${i + 1}. ${c}\n`;
+  });
+
+  output += '\n💡 Рекомендация: добавьте визитку (телефон, адрес, часы)\nдля увеличения площади объявления на 15-20%.';
+
+  const el = document.getElementById('fastLinksOutput');
+  el.textContent = output;
+  el.style.display = 'block';
+  el.classList.add('generated');
+}
+
+// ===== GENERATE CREATIVES =====
+function generateCreatives() {
+  const topic = document.getElementById('creativeTopic').value.trim() || 'ваш продукт';
+  const style = document.getElementById('creativeStyle').value;
+  const emotion = document.getElementById('creativeEmotion').value.trim() || 'уверенность и рост';
+
+  const styleMap = {
+    modern: 'современный технологичный стиль, неоновые акценты, тёмный фон',
+    warm: 'тёплый уютный стиль, мягкие тона, естественное освещение',
+    bold: 'яркий контрастный стиль, насыщенные цвета, динамичная композиция',
+    minimal: 'минималистичный стиль, много белого пространства, чистые линии',
+    photo: 'фото-реалистичный стиль, естественные текстуры, студийное освещение'
+  };
+
+  const styleDesc = styleMap[style];
+
+  let output = '══════════════════════════════════════\n';
+  output += '  ИДЕИ БАННЕРОВ (3 варианта)\n';
+  output += '══════════════════════════════════════\n\n';
+
+  output += `🎨 Баннер 1: «Результат в действии»\n`;
+  output += `   Заголовок: «${capitalizeFirst(topic)} — начни сегодня»\n`;
+  output += `   Визуал: человек за ноутбуком с улыбкой, на экране — готовый проект.\n`;
+  output += `   Цвета: ${styleDesc}. Эмоция: ${emotion}.\n\n`;
+
+  output += `🎨 Баннер 2: «До / После»\n`;
+  output += `   Заголовок: «Было → Стало: ${topic}»\n`;
+  output += `   Визуал: разделённая композиция — слева хаос/сложность, справа порядок/результат.\n`;
+  output += `   Цвета: ${styleDesc}. Эмоция: трансформация.\n\n`;
+
+  output += `🎨 Баннер 3: «Социальное доказательство»\n`;
+  output += `   Заголовок: «500+ учеников уже освоили ${topic}»\n`;
+  output += `   Визуал: коллаж из фото учеников / скриншоты отзывов, фон — ${styleDesc}.\n\n`;
+
+  output += '══════════════════════════════════════\n';
+  output += '  ПРОМПТЫ ДЛЯ НЕЙРОСЕТЕЙ\n';
+  output += '  (Kandinsky / Шедеврум)\n';
+  output += '══════════════════════════════════════\n\n';
+
+  output += `📌 Промпт 1:\n`;
+  output += `«${styleDesc}, иллюстрация для рекламного баннера: уверенный молодой профессионал работает за современным ноутбуком, на экране — код и графики роста, фон — абстрактные технологические элементы, атмосфера ${emotion}, высокое разрешение, 16:9»\n\n`;
+
+  output += `📌 Промпт 2:\n`;
+  output += `«${styleDesc}, рекламный баннер: визуальная метафора трансформации и обучения, слева — запутанные линии и вопросительные знаки, справа — чёткая структура и свет, по центру — стрелка прогресса, надпись "${capitalizeFirst(topic)}", атмосфера ${emotion}»\n\n`;
+
+  output += `📌 Промпт 3:\n`;
+  output += `«${styleDesc}, баннер для образовательного курса: группа разных людей (мужчины и женщины 25-40 лет) с ноутбуками в coworking-пространстве, выражение лиц — вовлечённость и ${emotion}, на заднем плане — доска с графиками, современный интерьер»\n`;
+
+  const el = document.getElementById('creativesOutput');
+  el.textContent = output;
+  el.style.display = 'block';
+  el.classList.add('generated');
+}
+
+// ===== GENERATE SEO =====
+function generateSEO() {
+  const url = document.getElementById('seoPageUrl').value.trim() || 'example.ru/page';
+  const cluster = document.getElementById('seoCluster').value.trim() || 'ключевой запрос';
+  const keywords = cluster.split('\n').filter(k => k.trim());
+  const mainKey = keywords[0] || 'ключевой запрос';
+
+  let output = '══════════════════════════════════════\n';
+  output += '  ТЗ ДЛЯ ТЕКСТА СТРАНИЦЫ\n';
+  output += '══════════════════════════════════════\n\n';
+
+  output += `Страница: ${url}\n`;
+  output += `Основной ключ: ${mainKey}\n`;
+  output += `Дополнительные ключи: ${keywords.slice(1).join(', ') || '—'}\n\n`;
+
+  output += `Объём текста: 3000–5000 символов\n`;
+  output += `Структура:\n`;
+  output += `  H1: содержит «${mainKey}» (1 раз на странице)\n`;
+  output += `  H2: 3–5 подзаголовков, включающих LSI-слова\n`;
+  output += `  H3: по необходимости для детализации\n\n`;
+
+  output += `Обязательные элементы:\n`;
+  output += `  — Первый абзац содержит основной ключ\n`;
+  output += `  — 2–3 внутренние ссылки на релевантные страницы\n`;
+  output += `  — Список преимуществ (из буллитов)\n`;
+  output += `  — CTA-блок (призыв к действию)\n`;
+  output += `  — Блок FAQ (3–5 вопросов)\n\n`;
+
+  output += '══════════════════════════════════════\n';
+  output += '  ЧЕРНОВИК ТЕКСТА (редактируйте!)\n';
+  output += '══════════════════════════════════════\n\n';
+
+  output += `# ${capitalizeFirst(mainKey)}: полное руководство\n\n`;
+  output += `${capitalizeFirst(mainKey)} — это то, что помогает [целевой аудитории] решить [ключевую проблему]. `;
+  output += `В этой статье мы разберём, как выбрать подходящий вариант, на что обратить внимание и какие результаты можно получить.\n\n`;
+  output += `## Почему стоит обратить внимание на ${mainKey}\n\n`;
+  output += `[Добавьте 2–3 абзаца с личным опытом, статистикой, примерами. Укажите конкретные цифры и факты.]\n\n`;
+  output += `## Как это работает: пошаговый разбор\n\n`;
+  output += `[Опишите процесс / программу / продукт. Добавьте практические советы.]\n\n`;
+  output += `## Результаты и отзывы\n\n`;
+  output += `[Вставьте реальные кейсы, цитаты клиентов, скриншоты.]\n\n`;
+  output += `## FAQ\n\n`;
+  output += `**Вопрос:** Сколько времени занимает обучение?\n`;
+  output += `**Ответ:** [Ваш ответ]\n\n`;
+  output += `**Вопрос:** Есть ли гарантия результата?\n`;
+  output += `**Ответ:** [Ваш ответ]\n\n`;
+
+  output += '══════════════════════════════════════\n';
+  output += '  МЕТАДАННЫЕ (Title / Description)\n';
+  output += '══════════════════════════════════════\n\n';
+
+  output += `📝 Спокойный вариант:\n`;
+  output += `Title: ${capitalizeFirst(mainKey)} — обучение, программа, отзывы | [Бренд]\n`;
+  output += `Description: Узнайте всё о ${mainKey}: программа обучения, практические навыки, отзывы учеников. Подробности на сайте.\n\n`;
+
+  output += `🔥 Цепляющий вариант:\n`;
+  output += `Title: ${capitalizeFirst(mainKey)} — старт за 0₽ | Результат через 30 дней\n`;
+  output += `Description: ${capitalizeFirst(mainKey)} с нуля до результата. 500+ выпускников. Бесплатный вебинар + скидка 40% на этой неделе. Записывайтесь!\n\n`;
+
+  output += '══════════════════════════════════════\n';
+  output += '  ПРОМПТ ДЛЯ КАРТИНКИ СТРАНИЦЫ\n';
+  output += '══════════════════════════════════════\n\n';
+
+  output += `«Современная иллюстрация для статьи "${mainKey}": профессиональный и дружелюбный стиль, мягкие градиенты, тематические элементы (ноутбук, графики, обучение), 16:9, высокое разрешение»`;
+
+  const el = document.getElementById('seoOutput');
+  el.textContent = output;
+  el.style.display = 'block';
+  el.classList.add('generated');
+}
+
+// ===== AUTO-FILL CALC FROM ANALYTICS =====
+function autoFillCalc() {
+  const fields = [
+    ['roiViews', 'calcViews'],
+    ['roiClicks', 'calcClicks'],
+    ['roiExpenses', 'calcExpenses'],
+    ['roiOrders', 'calcOrders'],
+    ['roiSales', 'calcSales'],
+    ['roiIncome', 'calcIncome'],
+    ['roiPrice', 'calcPrice']
+  ];
+  fields.forEach(([src, dst]) => {
+    const v = document.getElementById(src).value;
+    if (v) document.getElementById(dst).value = v;
+  });
+}
+
+// ===== ROI CALCULATOR =====
+function calculateROI() {
+  const views = parseFloat(document.getElementById('calcViews').value) || 0;
+  const clicks = parseFloat(document.getElementById('calcClicks').value) || 0;
+  const expenses = parseFloat(document.getElementById('calcExpenses').value) || 0;
+  const orders = parseFloat(document.getElementById('calcOrders').value) || 0;
+  const sales = parseFloat(document.getElementById('calcSales').value) || 0;
+  let income = parseFloat(document.getElementById('calcIncome').value) || 0;
+  const price = parseFloat(document.getElementById('calcPrice').value) || 0;
+
+  // Auto-calc income if not provided
+  if (income === 0 && sales > 0 && price > 0) {
+    income = sales * price;
+    document.getElementById('calcIncome').value = income;
+  }
+
+  // Calculations
+  const roi = expenses > 0 ? ((income - expenses) / expenses * 100) : 0;
+  const ctr = views > 0 ? (clicks / views * 100) : 0;
+  const cpm = views > 0 ? (expenses / views * 1000) : 0;
+  const cpc = clicks > 0 ? (expenses / clicks) : 0;
+  const crLead = clicks > 0 ? (orders / clicks * 100) : 0;
+  const crSale = orders > 0 ? (sales / orders * 100) : 0;
+  const cpa = orders > 0 ? (expenses / orders) : 0;
+  const cps = sales > 0 ? (expenses / sales) : 0;
+  const apv = sales > 0 ? (income / sales) : 0;
+  const profit = income - expenses;
+  const apc = clicks > 0 ? (profit / clicks) : 0;
+
+  // Render metrics
+  const grid = document.getElementById('metricsGrid');
+  const metrics = [
+    { label: 'ROI', value: roi.toFixed(1) + '%', cls: roi > 100 ? 'positive' : roi > 0 ? 'neutral' : 'negative' },
+    { label: 'CTR', value: ctr.toFixed(2) + '%', cls: '' },
+    { label: 'CPC', value: formatRub(cpc), cls: '' },
+    { label: 'CPM', value: formatRub(cpm), cls: '' },
+    { label: 'CR в лид', value: crLead.toFixed(2) + '%', cls: '' },
+    { label: 'CR в продажу', value: crSale.toFixed(1) + '%', cls: '' },
+    { label: 'CPA (заявка)', value: formatRub(cpa), cls: '' },
+    { label: 'CPS (продажа)', value: formatRub(cps), cls: '' },
+    { label: 'APV (ср. чек)', value: formatRub(apv), cls: '' },
+    { label: 'APC (прибыль/клик)', value: formatRub(apc), cls: apc > 0 ? 'positive' : 'negative' },
+    { label: 'Прибыль', value: formatRub(profit), cls: profit > 0 ? 'positive' : 'negative' },
+    { label: 'Доход', value: formatRub(income), cls: '' }
+  ];
+
+  grid.innerHTML = metrics.map(m =>
+    `<div class="metric-card ${m.cls}">
+      <div class="metric-value">${m.value}</div>
+      <div class="metric-label">${m.label}</div>
+    </div>`
+  ).join('');
+
+  // Text interpretation
+  const textEl = document.getElementById('roiResultText');
+  let roiClass = '';
+  let roiAdvice = '';
+
+  if (roi < 0) {
+    roiAdvice = 'Кампания убыточна. Рекомендуется снизить расходы, повысить конверсию сайта, пересмотреть оффер и ставки.';
+  } else if (roi < 50) {
+    roiAdvice = 'Кампания на грани окупаемости. Оптимизируйте объявления, посадочную страницу и воронку продаж.';
+  } else if (roi < 100) {
+    roiAdvice = 'Кампания окупается, но есть потенциал роста. Масштабируйте эффективные группы, отключайте слабые.';
+  } else {
+    roiAdvice = 'Отличный результат! Каждый вложенный рубль приносит прибыль. Рассмотрите увеличение бюджета.';
+  }
+
+  textEl.innerHTML = `
+    <strong>Расшифровка результатов:</strong><br><br>
+    При бюджете <strong>${formatRub(expenses)}</strong> получено <strong>${formatNum(views)}</strong> показов и <strong>${formatNum(clicks)}</strong> кликов (CPC ${formatRub(cpc)}, CTR ${ctr.toFixed(2)}%).<br><br>
+    ${orders > 0 ? `<strong>${formatNum(orders)}</strong> человек оставили заявки (CPA ${formatRub(cpa)}), ` : ''}
+    ${sales > 0 ? `<strong>${formatNum(sales)}</strong> совершили покупку (CPS ${formatRub(cps)}). ` : ''}
+    ${income > 0 ? `Доход составил <strong>${formatRub(income)}</strong>.` : ''}<br><br>
+    ${profit !== 0 ? `Чистая прибыль: <strong>${formatRub(profit)}</strong>. ` : ''}
+    ROI: <strong>${roi.toFixed(1)}%</strong>${roi > 0 ? ` — каждый рубль рекламы принёс ${(roi / 100).toFixed(1)} руб. сверху` : ''}.<br><br>
+    <em>${roiAdvice}</em>
+  `;
+
+  document.getElementById('roiResults').style.display = 'block';
+}
+
+function formatRub(n) {
+  return n.toLocaleString('ru-RU', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' ₽';
+}
+
+function formatNum(n) {
+  return n.toLocaleString('ru-RU');
+}
+
+// ===== FILL EXAMPLE DATA =====
+function fillExampleData() {
+  document.getElementById('calcViews').value = 80000;
+  document.getElementById('calcClicks').value = 2000;
+  document.getElementById('calcExpenses').value = 30000;
+  document.getElementById('calcOrders').value = 260;
+  document.getElementById('calcSales').value = 80;
+  document.getElementById('calcIncome').value = 200000;
+  document.getElementById('calcPrice').value = 2500;
+  goToStep(8);
+  setTimeout(() => calculateROI(), 400);
+}
+
+// ===== SAVE LEGAL DOCS =====
+function saveLegalDocs() {
+  const docs = {
+    offer: document.getElementById('legalOffer').value,
+    info: document.getElementById('legalInfo').value,
+    privacy: document.getElementById('legalPrivacy').value,
+    security: document.getElementById('legalSecurity').value
+  };
+  localStorage.setItem('ctx_legal_docs', JSON.stringify(docs));
+  alert('Документы сохранены локально в браузере.');
+}
+
+// Load legal docs on start
+(function loadLegalDocs() {
+  try {
+    const docs = JSON.parse(localStorage.getItem('ctx_legal_docs'));
+    if (docs) {
+      if (docs.offer) document.getElementById('legalOffer').value = docs.offer;
+      if (docs.info) document.getElementById('legalInfo').value = docs.info;
+      if (docs.privacy) document.getElementById('legalPrivacy').value = docs.privacy;
+      if (docs.security) document.getElementById('legalSecurity').value = docs.security;
+    }
+  } catch(e) {}
+})();
+
+// ===== EXPORT ALL DATA =====
+function exportAll() {
+  const data = {
+    exportDate: new Date().toISOString(),
+    step1_documents: {
+      url: document.getElementById('docUrl').value,
+      tz: document.getElementById('docTZ').value,
+      semantic: document.getElementById('docSemantic').value,
+      texts: document.getElementById('docTexts').value
+    },
+    step2_semantic: {
+      topics: document.getElementById('semTopics').value,
+      keywords: document.getElementById('semKeywords').value,
+      clusters: document.getElementById('clusterOutput').textContent
+    },
+    step3_utp: {
+      audience: document.getElementById('utpAudience').value,
+      problem: document.getElementById('utpProblem').value,
+      diff: document.getElementById('utpDiff').value,
+      finalUTP: document.getElementById('utpFinal').value,
+      bullets: document.getElementById('bulletsFinal').value,
+      generated: document.getElementById('utpOutput').textContent
+    },
+    step4_ads: {
+      pageUrl: document.getElementById('adPageUrl').value,
+      keyword: document.getElementById('adKeyword').value,
+      mode: document.getElementById('adMode').value,
+      generated: document.getElementById('adsOutput').textContent
+    },
+    step5_fastlinks: {
+      pages: document.getElementById('fastLinksPages').value,
+      generated: document.getElementById('fastLinksOutput').textContent
+    },
+    step6_creatives: {
+      topic: document.getElementById('creativeTopic').value,
+      style: document.getElementById('creativeStyle').value,
+      emotion: document.getElementById('creativeEmotion').value,
+      generated: document.getElementById('creativesOutput').textContent
+    },
+    step7_seo: {
+      pageUrl: document.getElementById('seoPageUrl').value,
+      cluster: document.getElementById('seoCluster').value,
+      generated: document.getElementById('seoOutput').textContent
+    },
+    step8_analytics: {
+      views: document.getElementById('roiViews').value,
+      clicks: document.getElementById('roiClicks').value,
+      expenses: document.getElementById('roiExpenses').value,
+      orders: document.getElementById('roiOrders').value,
+      sales: document.getElementById('roiSales').value,
+      income: document.getElementById('roiIncome').value,
+      price: document.getElementById('roiPrice').value
+    },
+    step9_roi: {
+      resultText: document.getElementById('roiResultText').innerHTML
+    },
+    legal: {
+      offer: document.getElementById('legalOffer').value,
+      info: document.getElementById('legalInfo').value,
+      privacy: document.getElementById('legalPrivacy').value,
+      security: document.getElementById('legalSecurity').value
+    }
+  };
+
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'constructor_context_ads_export_' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ===== SAVE/RESTORE STATE =====
+function saveState() {
+  const inputs = document.querySelectorAll('input[type="text"], input[type="url"], input[type="number"], input[type="email"], textarea, select');
+  const state = {};
+  inputs.forEach(el => {
+    if (el.id) state[el.id] = el.value;
+  });
+  localStorage.setItem('ctx_constructor_state', JSON.stringify(state));
+}
+
+function restoreState() {
+  try {
+    const state = JSON.parse(localStorage.getItem('ctx_constructor_state'));
+    if (state) {
+      Object.keys(state).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = state[id];
+      });
+    }
+  } catch(e) {}
+}
+
+restoreState();
+
+// Auto-save every 30 seconds
+setInterval(saveState, 30000);
+
+// Save on page unload
+window.addEventListener('beforeunload', saveState);
+</script>
+
+</body>
+</html>
